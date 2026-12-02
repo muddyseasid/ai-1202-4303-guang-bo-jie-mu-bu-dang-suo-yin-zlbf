@@ -1,0 +1,25 @@
+{
+  "fields": {
+    "copy_allowed": {
+      "kind": "bool"
+    },
+    "duration": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 1
+    },
+    "ingest_db": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": -100
+    },
+    "program": {
+      "kind": "text"
+    },
+    "segments": {
+      "kind": "numbers"
+    }
+  },
+  "market": "archive",
+  "title": "广播节目补档索引"
+}

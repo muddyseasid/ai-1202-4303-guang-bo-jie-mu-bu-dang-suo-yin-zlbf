@@ -1,0 +1,10 @@
+[project]
+name = "aircheck"
+version = "0.1.0"
+description = "广播节目补档索引"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

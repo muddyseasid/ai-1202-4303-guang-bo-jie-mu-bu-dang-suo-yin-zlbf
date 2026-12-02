@@ -1,0 +1,404 @@
+{
+  "after": [
+    {
+      "at": 1796176830,
+      "data": {},
+      "event": "service-change",
+      "kind": "block",
+      "revision": 1,
+      "target": "desk-a"
+    }
+  ],
+  "aliases": [
+    {
+      "priority": 5,
+      "target": "午间 公告",
+      "term": "午间补档"
+    }
+  ],
+  "aliases_next": [
+    {
+      "priority": 7,
+      "target": "午间 公告 复核",
+      "term": "午间补档"
+    }
+  ],
+  "at": 1796176800,
+  "before": [],
+  "delta": {
+    "batch": "approved-correction",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "午间公告补录收录台呼、气象插播和节目结尾。复制须使用同一播出时段的整段文件。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_allowed": true,
+          "duration": 140,
+          "ingest_db": -11,
+          "program": "noon",
+          "segments": [
+            0,
+            30,
+            30,
+            73,
+            74,
+            140
+          ]
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "午间补录全段复核",
+        "market": "archive",
+        "opens": 1796173200,
+        "revision": 2,
+        "tags": [
+          "午间",
+          "公告",
+          "复核"
+        ]
+      },
+      {
+        "key": "archived-proof",
+        "revision": 2,
+        "withdraw": true
+      }
+    ]
+  },
+  "expect": {
+    "baseline": "CONTINUOUS_COPY"
+  },
+  "feed": {
+    "batch": "initial-shipment",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "午间公告补录收录台呼、气象插播和节目结尾。复制须使用同一播出时段的整段文件。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_allowed": true,
+          "duration": 140,
+          "ingest_db": -11,
+          "program": "noon",
+          "segments": [
+            0,
+            30,
+            30,
+            73,
+            74,
+            140
+          ]
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "午间补录全段",
+        "market": "archive",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "午间",
+          "公告"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "午间公告前录音缺台呼，带尾缺少赞助商口播。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_allowed": true,
+          "duration": 140,
+          "ingest_db": -5,
+          "program": "noon",
+          "segments": [
+            8,
+            29,
+            42,
+            120
+          ]
+        },
+        "group": "south",
+        "key": "desk-b",
+        "label": "缺台呼补录",
+        "market": "archive",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "午间",
+          "公告"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "午间公告补录收录台呼、气象插播和节目结尾。复制须使用同一播出时段的整段文件。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_allowed": true,
+          "duration": 140,
+          "ingest_db": -11,
+          "program": "noon",
+          "segments": [
+            0,
+            30,
+            30,
+            73,
+            74,
+            140
+          ]
+        },
+        "group": "scheduled",
+        "key": "early-proof",
+        "label": "午间补录全段待生效",
+        "market": "archive",
+        "opens": 1796188800,
+        "revision": 1,
+        "tags": [
+          "午间",
+          "公告"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "午间公告前录音缺台呼，带尾缺少赞助商口播。",
+        "closes": 1796176740,
+        "fields": {
+          "copy_allowed": true,
+          "duration": 140,
+          "ingest_db": -5,
+          "program": "noon",
+          "segments": [
+            8,
+            29,
+            42,
+            120
+          ]
+        },
+        "group": "archived",
+        "key": "archived-proof",
+        "label": "缺台呼补录旧档",
+        "market": "archive",
+        "opens": 1796167800,
+        "revision": 1,
+        "tags": [
+          "午间",
+          "公告"
+        ]
+      },
+      {
+        "audience": [
+          "reviewer"
+        ],
+        "body": "午间公告补录收录台呼、气象插播和节目结尾。复制须使用同一播出时段的整段文件。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_allowed": true,
+          "duration": 140,
+          "ingest_db": -11,
+          "program": "noon",
+          "segments": [
+            0,
+            30,
+            30,
+            73,
+            74,
+            140
+          ]
+        },
+        "group": "review",
+        "key": "restricted-proof",
+        "label": "复核留存件",
+        "market": "archive",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "午间",
+          "公告"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "文号互查与回执底稿",
+        "closes": 1796205600,
+        "fields": {
+          "copy_allowed": true,
+          "duration": 140,
+          "ingest_db": -5,
+          "program": "noon",
+          "segments": [
+            8,
+            29,
+            42,
+            120
+          ]
+        },
+        "group": "records",
+        "key": "work-notice",
+        "label": "归档索引移交登记",
+        "market": "archive",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "register-bridge"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "午间公告补录收录台呼、气象插播和节目结尾。复制须使用同一播出时段的整段文件。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_allowed": true,
+          "duration": 140,
+          "ingest_db": -11,
+          "program": "noon",
+          "segments": [
+            0,
+            30,
+            30,
+            73,
+            74,
+            140
+          ]
+        },
+        "group": "north",
+        "key": "invalid-fields",
+        "label": "",
+        "market": "archive",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "午间",
+          "公告"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "午间公告补录收录台呼、气象插播和节目结尾。复制须使用同一播出时段的整段文件。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_allowed": true,
+          "duration": 140,
+          "ingest_db": -11,
+          "program": "noon",
+          "segments": [
+            0,
+            30,
+            30,
+            73,
+            74,
+            140
+          ]
+        },
+        "group": "north",
+        "key": "branch-external",
+        "label": "午间补录全段",
+        "market": "other-branch",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "午间",
+          "公告"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "午间公告补录收录台呼、气象插播和节目结尾。复制须使用同一播出时段的整段文件。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_allowed": true,
+          "duration": 140,
+          "ingest_db": -11,
+          "program": "noon",
+          "segments": [
+            0,
+            30,
+            30,
+            73,
+            74,
+            140
+          ]
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "午间补录全段",
+        "market": "archive",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "午间",
+          "公告"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "午间公告补录收录台呼、气象插播和节目结尾。复制须使用同一播出时段的整段文件。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_allowed": true,
+          "duration": 140,
+          "ingest_db": -11,
+          "program": "noon",
+          "segments": [
+            0,
+            30,
+            30,
+            73,
+            74,
+            140
+          ]
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "冲突来源",
+        "market": "archive",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "午间",
+          "公告"
+        ]
+      }
+    ]
+  },
+  "normal": {
+    "at": 1796176800,
+    "facts": {
+      "copy": true,
+      "duration": 140,
+      "max_gap": 2,
+      "max_loss": 3,
+      "program": "noon"
+    },
+    "limit": 6,
+    "query": "找 午间补档",
+    "request": "replay-normal"
+  }
+}
