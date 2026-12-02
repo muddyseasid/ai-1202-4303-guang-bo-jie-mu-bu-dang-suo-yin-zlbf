@@ -51,3 +51,9 @@
 本服务使用 `按字段加权的 BM25F` 文本检索和 `proximity` 辅助路径。每路先确定名次，再加总 `1 / (28 + rank)`。无权限和已停用记录不进入倒排集合。授权变动以当前时间和请求时间中较晚的时间核验，特征观测仍读取请求时点。每个返回结果附业务判定理由、来源和对象修订号。`metrics.considered` 等于 `eligible + withheld`，`rendered` 受结果数量上限约束。
 
 `status=insufficient_evidence` 表示没有可返回的业务结果。常见请求错误包括 `OBJECT_REQUIRED`、`REQUEST_ID_CONFLICT`、`EDITION_ADVANCED`。写请求和读取发布状态要求配置的操作员令牌，匿名查询只能使用读者权限，不能承接其他查询的会话上下文。
+
+## 复测读数与有效电平
+
+`POST /api/signals` 的 `reading` 事件除 `schema` 外可携带复测读数：`level_db`（电平）与 `noise_floor_db`（底噪），取值范围 -100 至 0；携带任一读数时必须给出 `valid_until`（UTC Unix 秒）且不早于观测时刻。读数按目标修订号折叠：上游发布新转制版后旧复测不再生效，记录被停用或授权收窄时同样不参与签发。
+
+裁决把入库电平 `ingest_db` 与未过期复测合成有效电平 `effective_db`：复测权重随剩余有效期线性衰减，临近过期影响减弱；稀疏复测受先验权重约束，不会单独掀动排位；互相矛盾的读数按权重取确定性均值。底噪读数侵蚀可用余量时进一步压低有效电平。有效电平跌破下限的候选以 `LEVEL_DEGRADED` 不予放行，其余候选按有效电平与 -12 dB 目标值的距离排序。每条结果附 `effective_db`、`noise_db` 与 `readings_used`，汇总见 `business_checks.airtime.effective_levels`。

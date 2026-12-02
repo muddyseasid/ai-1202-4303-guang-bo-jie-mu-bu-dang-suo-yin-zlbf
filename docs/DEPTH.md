@@ -28,5 +28,8 @@
 | TRAP-50 | 两条召回路径分数级差过大 | 采用秩融合，缩放后排序一致 | `src/aircheck/segment_postings/postings.py` | `tests/test_recall.py::TestRecall::test_rank_fusion_is_invariant_under_channel_scaling` |
 | TRAP-53 | 同批次其余请求有不同长度 | 按请求独立构造和裁决候选 | `src/aircheck/replay_receipt/service.py` | `tests/test_receipt.py::TestReceipt::test_mixed_batch_matches_single_request` |
 | TRAP-54 | 词典更新时旧检索条目被复用 | 联动更新各阶段版本与输入指纹 | `src/aircheck/airplay_cuts/service.py` | `tests/test_receipt.py::TestReceipt::test_revision_invalidates_every_stage_and_returns_from_new_process` |
+| TRAP-55 | 入库电平合格但磁带已劣化 | 有效电平跌破下限不予放行 | `src/aircheck/continuity_review/review_rules.py` | `tests/test_levels.py::TestEffectiveLevel::test_degraded_reading_withholds_release` |
+| TRAP-56 | 复测临近过期仍全额影响排位 | 权重随剩余有效期线性衰减 | `src/aircheck/continuity_review/levels.py` | `tests/test_levels.py::TestEffectiveLevel::test_reading_influence_decays_near_expiry` |
+| TRAP-57 | 转制版更新后旧复测继续生效 | 复测按对象修订号折叠后剔除 | `src/aircheck/rights_notices/fold.py` | `tests/test_levels.py::TestEffectiveLevel::test_new_transfer_version_retires_old_readings` |
 
 变动的完整示例在 `sample_data/recording-manifest.json`。依次执行登记、发布、正常查询、线上事件、退化查询、增量发布及回滚，由 `demo` 在独立台账重放。

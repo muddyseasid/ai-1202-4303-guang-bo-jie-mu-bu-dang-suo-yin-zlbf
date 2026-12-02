@@ -2,6 +2,7 @@ from ..primitives import Problem
 from itertools import pairwise
 
 from .contracts import allow, refuse
+from .levels import LEVEL_FLOOR_DB, TARGET_DB, effective_level
 
 
 def intervals(edges, expected):
@@ -48,9 +49,13 @@ def evaluate(hits, requirements, frame, states, intent):
         if loss > requirements.max_loss or max(missing, default=0) > requirements.max_gap:
             rejected.append(refuse(hit, 'SEGMENT_GAP', missing_seconds=loss, gaps=holes))
             continue
+        level = effective_level(hit, states.get(hit.row['key']), frame.at)
+        if level['effective_db'] < LEVEL_FLOOR_DB:
+            rejected.append(refuse(hit, 'LEVEL_DEGRADED', missing_seconds=loss, gaps=holes, **level))
+            continue
         candidates.append(allow(hit, 'CONTINUOUS_COPY', coverage, loss_seconds=loss, coverage=coverage,
-                                normalized_segments=merged, ingest_db=info['ingest_db'], gaps=holes))
-    return sorted(candidates, key=lambda row: (-row.value, abs(row.details['ingest_db']+12), row.hit.row['key'])) + rejected
+                                normalized_segments=merged, ingest_db=info['ingest_db'], gaps=holes, **level))
+    return sorted(candidates, key=lambda row: (-row.value, abs(row.details['effective_db']-TARGET_DB), row.hit.row['key'])) + rejected
 
 
 
@@ -80,17 +85,22 @@ def playback_disposition(requirements, confirmed, excluded):
         'copy_requested': requirements.copy,
         'single_gap_budget': requirements.max_gap,
     }
-    effects = {reason:0 for reason in ('SEGMENT_GAP', 'BROKEN_TIMECODE_MAP')}
+    effects = {reason:0 for reason in ('SEGMENT_GAP', 'BROKEN_TIMECODE_MAP', 'LEVEL_DEGRADED')}
     measurements = {}
+    levels = {}
     for decision in confirmed:
         part = decision.details.get('coverage')
         if part is not None:
             measurements[decision.hit.row['key']] = part
+        effective = decision.details.get('effective_db')
+        if effective is not None:
+            levels[decision.hit.row['key']] = effective
     for deferred in excluded:
         restriction = deferred.reason
         if restriction in effects:
             effects[restriction] += 1
     review['dispositions'] = effects
     review['observed_coverage'] = measurements
+    review['effective_levels'] = levels
     review['material_checks_complete'] = all(item.hit.row['revision']>0 for item in confirmed)
     return {'airtime':review}

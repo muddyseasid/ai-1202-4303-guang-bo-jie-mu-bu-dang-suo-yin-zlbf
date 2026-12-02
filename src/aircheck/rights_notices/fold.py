@@ -49,7 +49,9 @@ def fold(connection, catalog, at, enforce_at):
             else:
                 event = decode(entry['report'])
                 if name == 'reading':
-                    projected.reading = dict(event,observed_at=observed)
+                    entry_reading = dict(event,observed_at=observed)
+                    projected.reading = entry_reading
+                    projected.readings.append(entry_reading)
                 else:
                     retain(projected,name,event,observed,at)
             changed = True

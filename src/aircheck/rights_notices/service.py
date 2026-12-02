@@ -22,6 +22,16 @@ def validate(event):
         key(data.get('request'), 'request')
     elif kind == 'reading':
         key(data.get('schema'), 'schema')
+        measured = 'level_db' in data or 'noise_floor_db' in data
+        if 'level_db' in data:
+            real(data.get('level_db'), 'level_db', -100, 0)
+        if 'noise_floor_db' in data:
+            real(data.get('noise_floor_db'), 'noise_floor_db', -100, 0)
+        if measured:
+            if 'valid_until' not in data:
+                raise Problem('READING_WINDOW_REQUIRED', 'valid_until')
+            if integer(data.get('valid_until'), 'valid_until') <= event.at:
+                raise Problem('EMPTY_READING_WINDOW', 'valid_until')
     return event
 
 
